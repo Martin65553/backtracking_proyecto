@@ -1,1 +1,123 @@
-print("Primer commit prueba")
+"""
+Proyecto backtracking - Técnicas de programación
+Autores: Isabella Ramírez Foonegra - Maria José Patiño Vera - Martín Villa Hernández
+"""
+
+# EJERCICIO 1
+def ejercicio_1(n):
+    """Entrega todas las cadenas binarias de largo n sin dos 1 seguidos"""
+    resultado=[]
+
+    def backtrack(solucion):
+        if len(solucion)==n: # Caso base
+            resultado.append("".join(str(i) for i in solucion[:]))
+            return
+
+        for num in [1,0]: # Opciones
+            if solucion:
+                if solucion[-1]==1 and num==1: # Condición de poda
+                    continue
+
+            solucion.append(num) # Elegir
+            backtrack(solucion) # Explorar
+            solucion.pop() # Deshacer
+    backtrack([])
+    return resultado
+    
+def menu_ejercicio_1():
+    print("--- Cadenas binarias sin dos 1 seguidos ---")
+    n=pedir_n("Ingrese n (1 a 15): ", 1, 15)
+
+    print("Empiezo con la cadena vacía y voy agragando 0 o 1 hasta tener 4 caracteres.\n")
+
+    cadenas=ejercicio_1(n)
+
+    print(f"Cadenas válidas ({len(cadenas)}):")
+    print("  ".join(str(i) for i in cadenas))
+# -----------
+
+# EJERCICIO 2
+def ejercicio_2(n, k):
+    """Combinaciones de elegir k de candidatos del 1 al n"""
+    resultado= []
+    llamados=0
+    def backtrack(solucion):
+        nonlocal llamados
+        llamados+=1
+
+        if len(solucion)==k: # Caso base
+            resultado.append(solucion[:])
+            return
+
+        for num in range(1, n+1): # Opciones
+            if solucion:
+                if num in solucion or solucion[-1]>num: # Condiciones de poda
+                    continue
+
+            solucion.append(num) # Elegir
+            backtrack(solucion) # Explorar
+            solucion.pop() # Deshacer
+    backtrack([])
+    return resultado, llamados
+        
+
+def menu_ejercicio_2():
+    print("--- Combinaciones: elegir k de n ---")
+    n= pedir_n("Ingrese n (1 a 12): ", 1, 12)
+    k=pedir_n("Ingrese k (1 a n): ", 1, n)
+
+    lista_candidatos=[i for i in range(1, n+1)]
+    print(f"Números disponibles: {lista_candidatos}. Empiezo con un grupo vacío y elijo {k}\n")
+
+    equipos, llamadas=ejercicio_2(n, k)
+    print(f"Grupos ({len(equipos)}):")
+    
+
+
+
+
+def ejercicio_3(n):
+    pass
+
+def menu_ejercicio_3():
+    pass
+
+
+def ejercicio_4():
+    pass
+
+def menu_ejercicio_4():
+    pass
+
+
+
+def ejercicio_5():
+    pass
+
+def menu_ejercicio_5():
+    pass
+
+
+
+def menu():
+    pass
+
+def pedir_n(mensaje, minimo, maximo):
+    """Pide el número en el rango establecido y lo devuelve"""
+    while True:
+        try:
+            respuesta= int(input(mensaje))
+
+            if respuesta>maximo or respuesta<minimo:
+                print(f"El número debe estar entre {minimo} y {maximo}. Intente de nuevo")
+                continue
+            return respuesta
+                
+        except ValueError:
+            print("Error: respuesta inválida, debe ser un número entero")
+
+        
+    
+
+
+
