@@ -71,16 +71,47 @@ def menu_ejercicio_2():
 
     equipos, llamadas=ejercicio_2(n, k)
     print(f"Grupos ({len(equipos)}):")
-    
 
+    columnas=5
 
+    for i in range(0, len(equipos), columnas):
+        print(" ".join(str(i) for i in equipos[i: i+columnas])) ##MIRAR SI LO DEJAMOS ASÍ PARA MOSTRAR COMO EN EL PDF O NO
+    print(f"Llamadas a la función recursiva: {llamadas}")
+
+#------------------
 
 
 def ejercicio_3(n):
-    pass
+    """Devuelve las cadenas de paréntesis balanceados de n que abren y n que cierran"""
+    resultado=[]
+
+    def backtrack(solucion):
+        if len(solucion)==n*2 and solucion.count("(")==solucion.count(")"): # Caso base
+            resultado.append("".join(solucion[:]))
+
+        for parentesis in ["(", ")"]: # Opciones
+            cierre= solucion.count(")")
+            abre= solucion.count("(")
+
+            if cierre>abre or abre>n or cierre>n: # Condiciones de poda
+                continue
+
+            solucion.append(parentesis) # Elegir
+            backtrack(solucion) # Explorar
+            solucion.pop() # Deshacer
+    backtrack([])
+    return resultado
 
 def menu_ejercicio_3():
-    pass
+    print("--- Paréntesis balanceados --- ")
+    n= pedir_n("Ingrese n (1 a 8): ", 1, 8)
+    print(f"Empiezo con la cadena vacía. Tengo {n} paréntesis '(' y {n} paréntesis ')' para ubicar.\n")
+
+    balanceadas= ejercicio_3(n)
+
+    print(f"Cadenas balanceadas ({len(balanceadas)}):")
+    print("  ".join(balanceadas))
+
 
 
 def ejercicio_4():
