@@ -142,30 +142,150 @@ def condicion_poda(fila, columna, tablero, num):
     inicio_fila= (fila//2)*2
     inicio_columna= (columna//2) *2
 
+    for f in range(inicio_fila, inicio_fila+2): # Revisa si num está en el cuadrado 2x2
+        for c in range(inicio_columna, inicio_columna+2):
+            if tablero[f][c] == num:
+                return True
+
+    return False
 
 
 def generar_tablero(k):
     """Genera el tablero al azar con k números aleatorios"""
     ingresados=0
+
     tablero= crear_tablero()
+
     while ingresados<k:
         fila_aleatoria= random.randint(0,3)
         columna_aleatoria= random.randint(0,3)
 
         if tablero[fila_aleatoria][columna_aleatoria]==0:
+
             dato_aleatorio= random.randint(1,4)
-            tablero[fila_aleatoria][columna_aleatoria]= dato_aleatorio
-            ingresados+=1 ##CORREGIRRRR
+            if not condicion_poda(fila_aleatoria, columna_aleatoria, tablero, dato_aleatorio): # Para que el tablero aleatorio conserve estructura sudoku
+                tablero[fila_aleatoria][columna_aleatoria]=dato_aleatorio
+                ingresados+=1
+    return tablero
 
-        
 
-def ejercicio_4():
-    pass
+def encontrar_primero(tablero):
+    """Encuentra y devuelve la primer casilla en donde no se ha colocado número"""
+    for fila in range(len(tablero)):
+        for columna in range(len(tablero)):
+            if tablero[fila][columna] ==0:
+                return (fila, columna)
+
+
+def imprimir_tablero(tablero):
+    """Imprime tablero y si hay ceros los cambia por puntos"""
+    borde = "+-----+-----+"
+    print(borde)
+
+    for fila in range(len(tablero)):
+        print("| ", end="")
+
+        for columna in range(len(tablero)):
+            valor = tablero[fila][columna]
+
+            if valor ==0:
+                simbolo= "."
+            else:
+                simbolo= str(valor) # Para poder concatenarlo correctamente
+            print(simbolo + " ", end="")
+
+            if columna %2==1: # Para colocar las rayas del medio verticalmente
+                print("| ", end="")
+        print()
+
+        if fila %2==1: # Para colocar el borde horizontalmente
+            print(borde)
+
+
+def esta_lleno(tablero):
+    """Caso base del ejercicio 4: revisa si el tablero está completo o no, evaluando ceros"""
+    for fila in range(len(tablero)):
+        for columna in range(len(tablero)):
+            if tablero[fila][columna]==0:
+                return False
+
+    return True
+
+
+def ejercicio_4(tablero):
+    probados=0
+
+    def backtrack():
+        nonlocal probados
+        probados+=1
+
+        if esta_lleno(tablero): # Caso base
+            return True
+
+        fila, columna= encontrar_primero(tablero) # Primera casilla vacia para evaluar
+
+        for num in [1,2,3,4]: # Opciones
+            if condicion_poda(fila, columna, tablero, num):
+                continue
+
+            tablero[fila][columna]= num    # Elegir
+
+            if backtrack(): # Explorar
+                return True # Confiamos en que la llamada recursiva explora y da True si logra llenar el tablero
+
+            tablero[fila][columna]= 0 # Deshacer
+
+        return False # Si llega acá es porque no se encontró solución
+
+    resuelto= backtrack()
+    return tablero, probados, resuelto
+
 
 def menu_ejercicio_4():
-    pass
+  print("--- Sudoku 4x4 ---")
+  k= pedir_n("¿Cuántas casillas llenas al inicio? (4 a 10)?: ", 4, 10)
+
+  while True:
+
+    print("\nTablero inicial (generado al azar):")
+    tablero= generar_tablero(k)
+    imprimir_tablero(tablero[:]) # Debe ser una copia de tablero, porque o sino para trabajar luego con él no se podrá
+    print("Resolviendo...")
+
+    tablero, probados, resuelto= ejercicio_4(tablero)
+
+    if resuelto:
+      print(f"\nTablero resuelto. Valores probados: {probados}")
+      imprimir_tablero(tablero)
+      break
+
+    print(f"\nEste tablero respeta las reglas, pero no tiene solución. Valores probados: {probados}")
+
+    while True: # Este while es por si el usuario no da una respuesta válida
+      respuesta= input("¿Generar otro tablero? (s/n): ").strip().lower()
+
+      if respuesta=="n" or respuesta=="s": # Una respuesta válida
+        break
+
+      print("Respuesta inválida (s/n). Intente de nuevo.")
+
+    if respuesta=="n": # Si el usuario dice que no se vuelve a generar otro tablero
+      break
 
 
+#-----------------------
+# EJERCICIO 5 
+
+def cargar_sopa():
+    sopa=[]
+
+    with open("sopa.txt", "r", encoding="utf-8") as f:
+        for linea in f:
+            fila= linea.strip().split() # Para convertir la linea del archivo en fila
+
+            if fila: # Para no revisar filas en blaco que hayan en el archivo
+                sopa.append(fila)
+    return sopa
 
 def ejercicio_5():
     pass
@@ -177,6 +297,7 @@ def menu_ejercicio_5():
 
 def menu():
     pass
+
 
 def pedir_n(mensaje, minimo, maximo):
     """Pide el número en el rango establecido y lo devuelve"""
