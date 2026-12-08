@@ -142,7 +142,7 @@ def condicion_poda(fila, columna, tablero, num):
     inicio_fila= (fila//2)*2
     inicio_columna= (columna//2) *2
 
-    
+
 
 def generar_tablero(k):
     """Genera el tablero al azar con k números aleatorios"""
@@ -155,7 +155,7 @@ def generar_tablero(k):
         if tablero[fila_aleatoria][columna_aleatoria]==0:
             dato_aleatorio= random.randint(1,4)
             tablero[fila_aleatoria][columna_aleatoria]= dato_aleatorio
-            ingresados+=1
+            ingresados+=1 ##CORREGIRRRR
 
         
 
