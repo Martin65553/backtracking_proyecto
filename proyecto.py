@@ -80,7 +80,7 @@ def menu_ejercicio_2():
 
 #------------------
 
-
+# EJERCICIO 3
 def ejercicio_3(n):
     """Devuelve las cadenas de paréntesis balanceados de n que abren y n que cierran"""
     resultado=[]
@@ -112,7 +112,52 @@ def menu_ejercicio_3():
     print(f"Cadenas balanceadas ({len(balanceadas)}):")
     print("  ".join(balanceadas))
 
+#-------------
 
+# EJERCICIO 4
+import random
+def crear_tablero():
+    """Crea y retorna el tablero(matriz) 4x4 llena de ceros"""
+    tablero=[]
+
+    for fila in range(4):
+        fila= []
+        for columna in range(4):
+            fila.append(0)
+        tablero.append(fila)
+
+    return tablero
+
+def condicion_poda(fila, columna, tablero, num):
+    """Recibe casilla a ingresar un dato, devuelve True si ya está en fila, columna o 2x2, false si no"""
+
+    for c in range(len(tablero)): # Revisa si num (candidato posible) ya está en la fila a ingresar
+        if tablero[fila][c] == num:
+            return True
+
+    for f in range(len(tablero)): # Revisa si num ya está en la columna a ingresar
+        if tablero[f][columna] == num:
+            return True
+
+    inicio_fila= (fila//2)*2
+    inicio_columna= (columna//2) *2
+
+    
+
+def generar_tablero(k):
+    """Genera el tablero al azar con k números aleatorios"""
+    ingresados=0
+    tablero= crear_tablero()
+    while ingresados<k:
+        fila_aleatoria= random.randint(0,3)
+        columna_aleatoria= random.randint(0,3)
+
+        if tablero[fila_aleatoria][columna_aleatoria]==0:
+            dato_aleatorio= random.randint(1,4)
+            tablero[fila_aleatoria][columna_aleatoria]= dato_aleatorio
+            ingresados+=1
+
+        
 
 def ejercicio_4():
     pass
