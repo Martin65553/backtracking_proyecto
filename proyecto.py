@@ -3,6 +3,34 @@ Proyecto backtracking - Técnicas de programación
 Autores: Isabella Ramírez Foonegra - Maria José Patiño Vera - Martín Villa Hernández
 """
 
+def menu_principal():
+    print("PROYECTO BACKTRACKING - Técnicas de programación")
+
+    while True:
+        print("\n PROYECTO BACKTRACKING - Técnicas de programación")
+        print("1. Cadenas binarias sin dos 1 seguidos")
+        print("2. Combinaciones: elegir k de n")
+        print("3. Paréntesis balanceados")
+        print("4. Sudoku 4x4")
+        print("5. Sopa de letras con recorrido")
+        print("0. Salir")
+
+        opcion=pedir_n("Elija una opción: ", 0, 5)
+
+        if opcion == 1:
+            menu_ejercicio_1()
+        elif opcion == 2:
+            menu_ejercicio_2()
+        elif opcion == 3:
+            menu_ejercicio_3()
+        elif opcion == 4:
+            menu_ejercicio_4()
+        elif opcion == 5:
+            menu_ejercicio_5()
+        elif opcion == 0:
+            print("MUCHAS GRACIAS. Att: Isabella Ramirez, Maria José Patiño, Martín Villa")
+            break
+
 # EJERCICIO 1
 def ejercicio_1(n):
     """Entrega todas las cadenas binarias de largo n sin dos 1 seguidos"""
@@ -363,7 +391,7 @@ def ejercicio_5(sopa, palabra, camino, paso):
 
             paso+=1
 
-            print(f"Paso {paso}: retrocedo, ({nueva_fila+1}, {nueva_columna+1}) no lleva a '{siguiente_letra}'")
+            print(f"Paso {paso}: retrocedo, ({nueva_fila+1}, {nueva_columna+1}) no lleva a '{palabra[len(camino)]}'")
             camino.pop() # Deshacer
         return False
 
@@ -448,20 +476,20 @@ def menu_ejercicio_5():
     camino, pasos= empezar_caminos(sopa, palabra)
 
     if camino is None or len(camino)!= len(palabra):
-      print(f"{palabra} no se puede formar en esta sopa.")
-      continue
+        print(f"{palabra} no se puede formar en esta sopa.")
 
-    print(f"\n!Encontrada en {pasos} pasos!")
-    fila_inicio, columna_inicio= camino[0]
+    else:
+        print(f"\n¡Encontrada en {pasos} pasos!")
+        fila_inicio, columna_inicio= camino[0]
 
-    fila_fin, columna_fin= camino[-1]
+        fila_fin, columna_fin= camino[-1]
 
-    print(f"Inicio: {(fila_inicio+1, columna_inicio+1)}     Fin: {(fila_fin+1, columna_fin+1)}")
+        print(f"Inicio: {(fila_inicio+1, columna_inicio+1)}     Fin: {(fila_fin+1, columna_fin+1)}")
 
 
-    imprimir_sopa_resuelta(sopa, camino, palabra)
+        imprimir_sopa_resuelta(sopa, camino, palabra)
 
-    respuesta=input("Buscar otra palabra? (s/n): ").strip().lower()
+    respuesta=input("¿Buscar otra palabra? (s/n): ").strip().lower()
 
     while True: # Por si el usuario ingresa respuestas inválidas
       if respuesta=="s" or respuesta=="n":
@@ -488,7 +516,4 @@ def pedir_n(mensaje, minimo, maximo):
             print("Error: respuesta inválida, debe ser un número entero")
 
         
-    
-
-
-
+menu_principal()
