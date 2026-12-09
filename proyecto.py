@@ -31,6 +31,21 @@ def menu_principal():
             print("MUCHAS GRACIAS. Att: Isabella Ramirez, Maria José Patiño, Martín Villa")
             break
 
+def pedir_n(mensaje, minimo, maximo):
+    """Pide el número en el rango establecido y lo devuelve"""
+    while True:
+        try:
+            respuesta= int(input(mensaje))
+
+            if respuesta>maximo or respuesta<minimo:
+                print(f"El número debe estar entre {minimo} y {maximo}. Intente de nuevo")
+                continue
+            return respuesta
+                
+        except ValueError:
+            print("Error: respuesta inválida, debe ser un número entero")
+
+
 # EJERCICIO 1
 def ejercicio_1(n):
     """Entrega todas las cadenas binarias de largo n sin dos 1 seguidos"""
@@ -56,7 +71,7 @@ def menu_ejercicio_1():
     print("--- Cadenas binarias sin dos 1 seguidos ---")
     n=pedir_n("Ingrese n (1 a 15): ", 1, 15)
 
-    print("Empiezo con la cadena vacía y voy agragando 0 o 1 hasta tener 4 caracteres.\n")
+    print(f"Empiezo con la cadena vacía y voy agragando 0 o 1 hasta tener {n} caracteres.\n")
 
     cadenas=ejercicio_1(n)
 
@@ -103,7 +118,7 @@ def menu_ejercicio_2():
     columnas=5
 
     for i in range(0, len(equipos), columnas):
-        print(" ".join(str(i) for i in equipos[i: i+columnas])) ##MIRAR SI LO DEJAMOS ASÍ PARA MOSTRAR COMO EN EL PDF O NO
+        print(" ".join(str(num) for num in equipos[i: i+columnas])) # Va saltando de columnas en columnas: para mostrarlo por columnas de a 5
     print(f"Llamadas a la función recursiva: {llamadas}")
 
 #------------------
@@ -122,7 +137,7 @@ def ejercicio_3(n):
             cierre= solucion.count(")")
             abre= solucion.count("(")
 
-            if cierre>abre: # Condicione de poda: No pueden haber en ningún momento mas cierres que aperturas
+            if cierre>abre: # Condición de poda: No pueden haber en ningún momento mas cierres que aperturas
                 continue
 
             if parentesis=="(" and abre>=n: # Condición de poda: Si el candidato es una apertura no puede elegirse más de n paréntesis (
@@ -304,7 +319,7 @@ def menu_ejercicio_4():
 
       print("Respuesta inválida (s/n). Intente de nuevo.")
 
-    if respuesta=="n": # Si el usuario dice que no se vuelve a generar otro tablero
+    if respuesta=="n": # Si el usuario dice que no, no se ejecuta otro tablero
       break
 
 
@@ -342,7 +357,7 @@ def empezar_caminos(sopa, palabra):
 
     print(f"Busco {palabra} ({len(palabra)} letras)")
 
-    for (f,c) in buscar_inicios(sopa, palabra[0]):
+    for (f,c) in buscar_inicios(sopa, palabra[0]): # Se itera la lista de coordenadas de inicios
         camino=[(f,c)]
         paso+=1
 
@@ -389,7 +404,7 @@ def ejercicio_5(sopa, palabra, camino, paso):
             camino.append((nueva_fila, nueva_columna)) # Elegir
             paso+=1
 
-            camino_texto= "".join(sopa[f][c] for f,c in camino) # Por cada coordenada en camino, las letras en la sopa se junta (para imprimir)
+            camino_texto= "".join(sopa[f][c] for f,c in camino) # Por cada coordenada en camino, las letras en la sopa se juntan (para imprimir)
 
             print(f"Paso {paso}: '{siguiente_letra}' en ({nueva_fila+1}, {nueva_columna+1}) camino: {camino_texto}")
 
@@ -417,7 +432,7 @@ def imprimir_sopa_resuelta(sopa, camino, palabra):
         f1, c1= camino[i]
         f2, c2= camino[i+1]
 
-        if f1==f2: # Coordenas en misma fila (horizontales)
+        if f1==f2: # Coordenadas en misma fila (horizontales)
             horizontales.append((f1, min(c1,c2))) 
         else:
             verticales.append((min(f1,f2), c1))
@@ -464,7 +479,7 @@ def imprimir_sopa_resuelta(sopa, camino, palabra):
                     linea += " "
 
                 if c< len(sopa)-1:
-                    linea+= "   "
+                    linea+= "   " # Para agregar espacios entre columnas
 
             print(f"   | {linea} |")       
     print(borde)
@@ -506,21 +521,4 @@ def menu_ejercicio_5():
     if respuesta=="n":
       break
 
-#-----------------------------
-
-def pedir_n(mensaje, minimo, maximo):
-    """Pide el número en el rango establecido y lo devuelve"""
-    while True:
-        try:
-            respuesta= int(input(mensaje))
-
-            if respuesta>maximo or respuesta<minimo:
-                print(f"El número debe estar entre {minimo} y {maximo}. Intente de nuevo")
-                continue
-            return respuesta
-                
-        except ValueError:
-            print("Error: respuesta inválida, debe ser un número entero")
-
-        
 menu_principal()
