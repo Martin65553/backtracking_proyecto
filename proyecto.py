@@ -277,6 +277,7 @@ def menu_ejercicio_4():
 # EJERCICIO 5 
 
 def cargar_sopa():
+    """Abre y cierra el archivo txt en donde se encuentra la sopa, retorna la matriz 10 x 10"""
     sopa=[]
 
     with open("sopa.txt", "r", encoding="utf-8") as f:
@@ -287,17 +288,190 @@ def cargar_sopa():
                 sopa.append(fila)
     return sopa
 
-def ejercicio_5():
-    pass
+
+def buscar_inicios(sopa, letra):
+    """Recibe sopa y la primera letra de la palabra, devuelve una lista de tuplas de todas las coordenadas de la letra en la sopa"""
+    inicios=[]
+
+    for fila in range(len(sopa)):
+        for columna in range(len(sopa)):
+            if sopa[fila][columna] == letra:
+                inicios.append((fila, columna))
+    return inicios
+
+def empezar_caminos(sopa, palabra):
+    """Es el inicio del ejercicio 5, punto de partida de todos los posibles caminos. Retorna el camino y el número total de pasos"""
+    palabra= palabra.strip().upper() # Tratamos a la palabra totalmente en mayúscula, pues la sopa tiene letras mayúsculas
+
+    paso=0
+
+    print(f"Busco {palabra} ({len(palabra)} letras)")
+
+    for (f,c) in buscar_inicios(sopa, palabra[0]):
+        camino=[(f,c)]
+        paso+=1
+
+        print(f"Paso {paso}: empiezo en ({f+1}, {c+1}) con '{palabra[0]}'")
+
+        encontrado, paso=ejercicio_5(sopa, palabra, camino, paso)
+
+        if encontrado:
+            return camino, paso
+
+        paso+=1
+
+        print(f"Paso {paso}: ({f+1}, {c+1}) no sirve como inicio")
+
+    return None, paso
+
+
+def ejercicio_5(sopa, palabra, camino, paso):
+    """Devuelve si se encontró la palabra en la sopa y la nueva cantidad de pasos"""
+    direcciones = [(-1,0), (1,0), (0,-1), (0,1)]
+
+    def backtrack(camino):
+        nonlocal paso
+
+        if len(camino) == len(palabra): # Caso base
+            return True
+
+        fila, columna= camino[-1] # Última posición/coordenada del camino actual
+        siguiente_letra= palabra[len(camino)] # La siguiente letra a buscar en la palabra ingresada
+
+        for mov_fila, mov_columna in direcciones: # Opciones
+
+            nueva_fila, nueva_columna= fila + mov_fila, columna + mov_columna # Candidatos a revisar
+
+            if (nueva_fila<0 or nueva_columna<0) or (nueva_fila>=len(sopa) or nueva_columna>= len(sopa)): # Condición de poda: Se sale de paredes
+                continue
+
+            if sopa[nueva_fila][nueva_columna]!= siguiente_letra: # Condición de poda: Vecinos inválidos para continuar formando palabra
+                continue
+
+            if (nueva_fila, nueva_columna) in camino: # Condición de poda: Evitamos caracoles
+                continue
+
+            camino.append((nueva_fila, nueva_columna)) # Elegir
+            paso+=1
+
+            camino_texto= "".join(sopa[f][c] for f,c in camino) # Por cada coordenada en camino, las letras en la sopa se junta (para imprimir)
+
+            print(f"Paso {paso}: '{siguiente_letra}' en ({nueva_fila+1}, {nueva_columna+1}) camino: {camino_texto}")
+
+            if backtrack(camino):
+                return True
+
+            paso+=1
+
+            print(f"Paso {paso}: retrocedo, ({nueva_fila+1}, {nueva_columna+1}) no lleva a '{siguiente_letra}'")
+            camino.pop() # Deshacer
+        return False
+
+    return (backtrack(camino), paso)
+
+
+def imprimir_sopa_resuelta(sopa, camino, palabra):
+    """Imprime la sopa resuelta con el recorrido"""
+
+    # Listas de conexiones entre casillas unidas entre sí
+    horizontales=[] # Nos quedamos con la coordenada izquierda entre dos coordenadas horizontales unidas
+    verticales=[] # Con la coordenada de arriba entre dos coordenas verticales unidas
+
+    for i in range(len(camino)-1):
+
+        f1, c1= camino[i]
+        f2, c2= camino[i+1]
+
+        if f1==f2: # Coordenas en misma fila (horizontales)
+            horizontales.append((f1, min(c1,c2))) 
+        else:
+            verticales.append((min(f1,f2), c1))
+
+    borde = "   +---------------------------------------+"
+
+    print(f"\nRecorrido de {palabra}:")
+
+    print("     ", end="")
+
+    for columna in range(1, 11): # Para número de arriba
+        print(columna, end= "   ")
+    print()
+    print(borde)
+
+    for f in range(len(sopa)):
+
+        linea= ""
+       
+        for c in range(len(sopa)):
+
+            if (f,c) in camino:
+                linea+= sopa[f][c]
+            else:
+                linea+="."
+
+            if c < len(sopa)-1: # Son 9 separadores en total
+                if (f,c) in horizontales:
+                    linea += " - "
+                else:
+                    linea += "   "
+
+        print(f"{f + 1:>2} | {linea} |") # El >2 sirve para que el # de fila ocupe 2 caracter (asi no se descuadra el 10)
+
+
+        if f< len(sopa)-1:
+
+            linea=""
+
+            for c in range(len(sopa)):
+                if (f,c) in verticales:
+                    linea+="|"
+                else:
+                    linea += " "
+
+                if c< len(sopa)-1:
+                    linea+= "   "
+
+            print(f"   | {linea} |")       
+    print(borde)
+
 
 def menu_ejercicio_5():
-    pass
+  print("--- Sopa de letras ---")
+  print("Cuadrícula cargada desde sopa.txt (10 x 10)")
+
+  sopa= cargar_sopa()
+
+  while True:
+    palabra= input("Palabra a buscar: ")
+    print()
+
+    camino, pasos= empezar_caminos(sopa, palabra)
+
+    if camino is None or len(camino)!= len(palabra):
+      print(f"{palabra} no se puede formar en esta sopa.")
+      continue
+
+    print(f"\n!Encontrada en {pasos} pasos!")
+    fila_inicio, columna_inicio= camino[0]
+
+    fila_fin, columna_fin= camino[-1]
+
+    print(f"Inicio: {(fila_inicio+1, columna_inicio+1)}     Fin: {(fila_fin+1, columna_fin+1)}")
 
 
+    imprimir_sopa_resuelta(sopa, camino, palabra)
 
-def menu():
-    pass
+    respuesta=input("Buscar otra palabra? (s/n): ").strip().lower()
 
+    while True: # Por si el usuario ingresa respuestas inválidas
+      if respuesta=="s" or respuesta=="n":
+        break
+      respuesta=input("Respuesta inválida (s/n). Intente de nuevo: ")
+
+    if respuesta=="n":
+      break
+
+#-----------------------------
 
 def pedir_n(mensaje, minimo, maximo):
     """Pide el número en el rango establecido y lo devuelve"""
