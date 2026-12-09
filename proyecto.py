@@ -114,15 +114,22 @@ def ejercicio_3(n):
     resultado=[]
 
     def backtrack(solucion):
-        if len(solucion)==n*2 and solucion.count("(")==solucion.count(")"): # Caso base
+        if len(solucion)==n*2: # Caso base
             resultado.append("".join(solucion[:]))
+            return
 
         for parentesis in ["(", ")"]: # Opciones
             cierre= solucion.count(")")
             abre= solucion.count("(")
 
-            if cierre>abre or abre>n or cierre>n: # Condiciones de poda
+            if cierre>abre: # Condicione de poda: No pueden haber en ningún momento mas cierres que aperturas
                 continue
+
+            if parentesis=="(" and abre>=n: # Condición de poda: Si el candidato es una apertura no puede elegirse más de n paréntesis (
+              continue
+
+            if parentesis==")" and cierre>=n: # Condición de poda: Si el candidato es un cierre no puede elegirse más de n paréntesis )
+              continue
 
             solucion.append(parentesis) # Elegir
             backtrack(solucion) # Explorar
